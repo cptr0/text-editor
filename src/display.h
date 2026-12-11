@@ -1,3 +1,4 @@
+#pragma once
 #include <ncurses.h>
 
 enum {
@@ -6,22 +7,7 @@ enum {
     FOOTER_COLPAIR
 };
 
-struct {
-    const char* title;
-    const char* current_path;
-    int screenw, screenh;
-    int isRunning;
 
-    FILE* current_file;
-
-    struct {
-        WINDOW* banner;
-        WINDOW* main;
-        WINDOW* footer;
-    } window;
-} gProgramCTX = {
-    
-};
 
 void display_init();
 

@@ -1,10 +1,15 @@
 #include "display.h"
+#include "context.h"
+#include <string.h>
+
+#define CURSOR_POS_YX(cell) ( (cell) / (gProgramCTX.screenw)), ( (cell) % (gProgramCTX.screenw) )
 
 void display_init() {
 
     gProgramCTX.isRunning = 1;
-
+    
     initscr();
+    keypad(stdscr, TRUE);
     cbreak();
     noecho();
     start_color();
@@ -40,10 +45,17 @@ void wprint_center(WINDOW* win, int y, const char* text) {
 void render() {
 
     wprint_center(gProgramCTX.window.banner, 0, gProgramCTX.current_path);    
+    
+
 
     wrefresh(gProgramCTX.window.banner);
-    wrefresh(gProgramCTX.window.main);
     wrefresh(gProgramCTX.window.footer);
+
+    werase(gProgramCTX.window.main);
+    wprintw(gProgramCTX.window.main, "%s", gProgramCTX.editor_notepad);
+    wmove(gProgramCTX.window.main, CURSOR_POS_YX(gProgramCTX.editor_cursor));
+
+    wrefresh(gProgramCTX.window.main);
 
     return;
 }
