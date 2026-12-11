@@ -9,9 +9,10 @@ void update() {
 
     switch (ch)
     {
-    case 0x1B: 
+    case 0x1B:
         gProgramCTX.isRunning = 0;
         break;
+    case KEY_BACKSPACE:
     case 0x7F:
     case 0x08: {
         editor_backspace();

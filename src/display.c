@@ -2,8 +2,6 @@
 #include "context.h"
 #include <string.h>
 
-#define CURSOR_POS_YX(cell) ( (cell) / (gProgramCTX.screenw)), ( (cell) % (gProgramCTX.screenw) )
-
 void display_init() {
 
     gProgramCTX.isRunning = 1;
@@ -42,6 +40,20 @@ void wprint_center(WINDOW* win, int y, const char* text) {
     mvwprintw(win, y, x, "%s", text);
 }
 
+void get_curpos(int* y, int* x) {
+    *y = 0;
+    *x = 0;
+
+    for (size_t i = 0; i < gProgramCTX.editor_cursor; i++) {
+        if (gProgramCTX.editor_notepad[i] == '\n') {
+            (*y)++;
+            *x = 0;
+        } else {
+            (*x)++;
+        }
+    }
+}
+
 void render() {
 
     wprint_center(gProgramCTX.window.banner, 0, gProgramCTX.current_path);    
@@ -53,7 +65,11 @@ void render() {
 
     werase(gProgramCTX.window.main);
     wprintw(gProgramCTX.window.main, "%s", gProgramCTX.editor_notepad);
-    wmove(gProgramCTX.window.main, CURSOR_POS_YX(gProgramCTX.editor_cursor));
+
+    int cy, cx;
+    get_curpos(&cy, &cx);
+
+    wmove(gProgramCTX.window.main, cy, cx);
 
     wrefresh(gProgramCTX.window.main);
 
